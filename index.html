@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kids Smart Reader</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/exercises.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <!-- Dyslexia-friendly font -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Dashboard/Profile Switcher -->
+        <div id="dashboard" class="screen active">
+            <h1>🌟 Smart Reading 🌟</h1>
+            <div class="profiles">
+                <button class="profile-btn" onclick="app.showScreen('ukg-screen')">
+                    🐣 UKG<br><small>Phonics & Sounds</small>
+                </button>
+                <button class="profile-btn" onclick="app.showScreen('class1-screen')">
+                    🌱 Class 1<br><small>Fluency & Sentences</small>
+                </button>
+                <button class="profile-btn" onclick="app.showScreen('class2-screen')">
+                    🚀 Class 2<br><small>Stories & Quizzes</small>
+                </button>
+                <button class="profile-btn parent-btn" onclick="app.showScreen('parent-screen')">
+                    🛠️ Parent Portal<br><small>Custom Homework</small>
+                </button>
+            </div>
+        </div>
+
+        <!-- Grade Screens -->
+        <div id="ukg-screen" class="screen" style="display: none;">
+            <header>
+                <button onclick="app.showScreen('dashboard')">🏠 Home</button>
+                <h2>🐣 UKG Reading</h2>
+                <div class="stars-counter">⭐ <span id="ukg-stars">0</span></div>
+            </header>
+            <div class="exercises-grid" id="ukg-exercises"></div>
+        </div>
+
+        <div id="class1-screen" class="screen" style="display: none;">
+            <header>
+                <button onclick="app.showScreen('dashboard')">🏠 Home</button>
+                <h2>🌱 Class 1 Reading</h2>
+                <div class="stars-counter">⭐ <span id="class1-stars">0</span></div>
+            </header>
+            <div class="exercises-grid" id="class1-exercises"></div>
+        </div>
+
+        <div id="class2-screen" class="screen" style="display: none;">
+            <header>
+                <button onclick="app.showScreen('dashboard')">🏠 Home</button>
+                <h2>🚀 Class 2 Reading</h2>
+                <div class="stars-counter">⭐ <span id="class2-stars">0</span></div>
+            </header>
+            <div class="exercises-grid" id="class2-exercises"></div>
+        </div>
+
+        <div id="parent-screen" class="screen" style="display: none;">
+            <header>
+                <button onclick="app.showScreen('dashboard')">🏠 Home</button>
+                <h2>🛠️ Parent Portal</h2>
+            </header>
+            <div class="parent-content">
+                <p>Paste your child's homework below to create a lesson!</p>
+                <textarea id="homework-input" placeholder="Paste story or passage here..." rows="6"></textarea>
+                <button class="primary-btn" onclick="app.generateLesson()">Generate Lesson ✨</button>
+                
+                <hr>
+                <h3>AI Magic Settings</h3>
+                <input type="password" id="api-key" placeholder="Gemini API Key (Optional)">
+                <button onclick="app.saveSettings()">Save Settings</button>
+            </div>
+        </div>
+        
+        <!-- Active Exercise Container -->
+        <div id="exercise-screen" class="screen" style="display: none;">
+            <header>
+                <button id="back-btn" onclick="app.backToGrade()">🔙 Back</button>
+                <h2 id="exercise-title">Exercise</h2>
+                <button onclick="speechEngine.speak(document.getElementById('exercise-title').innerText)">🔊</button>
+            </header>
+            <div id="exercise-content"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/sound-effects.js"></script>
+    <script src="js/speech-engine.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/confetti.js"></script>
+    <script src="js/exercises-engine.js"></script>
+    <script src="js/content-ukg.js"></script>
+    <script src="js/content-class1.js"></script>
+    <script src="js/content-class2.js"></script>
+    <script src="js/ai-helper.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').then(reg => {
+                    console.log('ServiceWorker registered:', reg);
+                }).catch(err => {
+                    console.log('ServiceWorker error:', err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>

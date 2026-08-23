@@ -1,0 +1,159 @@
+:root {
+    --primary: #FF6B6B;
+    --secondary: #4ECDC4;
+    --accent: #FFE66D;
+    --bg-color: #F7FFF7;
+    --text-color: #2F3542;
+    --card-bg: #FFFFFF;
+    --shadow: 0 8px 16px rgba(0,0,0,0.1);
+    --border-radius: 24px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Quicksand', sans-serif;
+    /* Prevent text selection so kids don't accidentally select text when tapping */
+    user-select: none; 
+    -webkit-user-select: none;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden; /* App feels native */
+}
+
+#app-container {
+    width: 100%;
+    max-width: 600px;
+    height: 100%;
+    position: relative;
+    background: var(--bg-color);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.screen {
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed #ddd;
+}
+
+header h2 {
+    font-size: 1.3rem;
+    color: var(--primary);
+    flex: 1;
+    text-align: center;
+    margin: 0 10px;
+    word-break: break-word;
+}
+
+button {
+    border: none;
+    background: var(--secondary);
+    color: white;
+    padding: 12px 20px;
+    border-radius: var(--border-radius);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #3eb5ad;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+button:active {
+    transform: translateY(4px);
+    box-shadow: 0 0px 0 #3eb5ad;
+}
+
+/* Dashboard */
+#dashboard h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    color: var(--primary);
+}
+
+.profiles {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.profile-btn {
+    padding: 30px;
+    font-size: 1.8rem;
+    background: white;
+    color: var(--text-color);
+    border: 4px solid var(--secondary);
+    box-shadow: var(--shadow);
+    border-radius: var(--border-radius);
+}
+
+.profile-btn small {
+    display: block;
+    font-size: 1rem;
+    color: #666;
+    margin-top: 10px;
+}
+
+.parent-btn {
+    border-color: #a4b0be;
+    background: #f1f2f6;
+}
+
+/* Parent Portal */
+.parent-content textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: 2px solid #ddd;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    resize: none;
+}
+
+.parent-content input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: 2px solid #ddd;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.primary-btn {
+    background: var(--primary);
+    box-shadow: 0 4px 0 #e84118;
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2rem;
+}
+
+.stars-counter {
+    background: var(--accent);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #b33939;
+}
