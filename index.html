@@ -80,13 +80,14 @@
         <!-- Active Exercise Container -->
         <div id="exercise-screen" class="screen" style="display: none;">
             <header>
-                <button id="back-btn" onclick="app.backToGrade()">🔙 Back</button>
+                <button id="back-btn" onclick="app.backToGrade()" style="font-size:1rem;padding:8px 14px;">&#8592; Back</button>
                 <h2 id="exercise-title">Exercise</h2>
-                <button onclick="speechEngine.speak(document.getElementById('exercise-title').innerText)">🔊</button>
+                <button onclick="speechEngine.speak(document.getElementById('exercise-title').innerText)" style="font-size:1.2rem;padding:8px 12px;">&#128266;</button>
             </header>
             <div id="exercise-content"></div>
         </div>
     </div>
+
 
     <!-- Scripts -->
     <script src="js/sound-effects.js"></script>

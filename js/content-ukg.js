@@ -12,6 +12,14 @@ const contentUkg = {
                 </div>
             </div>
 
+            <div class="exercise-card ukg" onclick="app.openExercise('Two-Letter Words', function(c){ contentUkg.twoLetterWords(c, 0); })">
+                <div class="exercise-icon" style="font-size:2rem; font-weight:bold;">AB</div>
+                <div class="exercise-info">
+                    <h3>Two-Letter Words</h3>
+                    <p>Blend 2 sounds together — at, go, me!</p>
+                </div>
+            </div>
+
             <div class="exercise-card ukg" onclick="app.openExercise('CVC Word Builder', function(c){ contentUkg.wordBuilder(c, 0); })">
                 <div class="exercise-icon" style="font-size:2rem; font-weight:bold;">CVC</div>
                 <div class="exercise-info">
@@ -28,6 +36,7 @@ const contentUkg = {
                 </div>
             </div>
         `;
+
     },
 
     // ─── PHONICS A-Z ────────────────────────────────────────────────────────
@@ -86,8 +95,130 @@ const contentUkg = {
         });
     },
 
+    // ─── TWO-LETTER WORDS ───────────────────────────────────────────────────
+    twoLetterWords: function(container, index) {
+        const words = [
+            // VC words (vowel + consonant)
+            { letters: ['a','t'], word: 'at',  type: 'VC', sentence: 'Look at the cat.',      hint: 'Where the cat is!' },
+            { letters: ['a','n'], word: 'an',  type: 'VC', sentence: 'I have an apple.',      hint: 'Used before a vowel sound.' },
+            { letters: ['i','n'], word: 'in',  type: 'VC', sentence: 'The bird is in a nest.',hint: 'Inside something.' },
+            { letters: ['i','t'], word: 'it',  type: 'VC', sentence: 'It is a red ball.',     hint: 'Refers to a thing.' },
+            { letters: ['o','n'], word: 'on',  type: 'VC', sentence: 'The book is on the table.', hint: 'On top of something.' },
+            { letters: ['u','p'], word: 'up',  type: 'VC', sentence: 'Look up at the sky.',   hint: 'The opposite of down.' },
+            { letters: ['a','m'], word: 'am',  type: 'VC', sentence: 'I am a student.',       hint: 'Used with "I".' },
+            { letters: ['i','f'], word: 'if',  type: 'VC', sentence: 'If you try, you can!',  hint: 'Shows a condition.' },
+            { letters: ['a','s'], word: 'as',  type: 'VC', sentence: 'Fast as a cheetah!',    hint: 'Used to compare.' },
+            { letters: ['o','x'], word: 'ox',  type: 'VC', sentence: 'The ox is very strong.', hint: 'A big strong animal.' },
+            // CV words (consonant + vowel)
+            { letters: ['g','o'], word: 'go',  type: 'CV', sentence: 'Go to school now!',     hint: 'Move from one place to another.' },
+            { letters: ['n','o'], word: 'no',  type: 'CV', sentence: 'No! That is not right.', hint: 'The opposite of yes.' },
+            { letters: ['b','e'], word: 'be',  type: 'CV', sentence: 'Be a good child.',      hint: 'To exist or happen.' },
+            { letters: ['m','e'], word: 'me',  type: 'CV', sentence: 'Give it to me.',         hint: 'Yourself — another way to say "I".' },
+            { letters: ['h','e'], word: 'he',  type: 'CV', sentence: 'He is my friend.',       hint: 'Used for a boy.' },
+            { letters: ['w','e'], word: 'we',  type: 'CV', sentence: 'We are friends.',        hint: 'You and me together.' },
+            { letters: ['d','o'], word: 'do',  type: 'CV', sentence: 'Do your homework.',      hint: 'To perform an action.' },
+            { letters: ['s','o'], word: 'so',  type: 'CV', sentence: 'I was tired, so I slept.', hint: 'Because of that reason.' },
+            { letters: ['m','y'], word: 'my',  type: 'CV', sentence: 'This is my bag.',        hint: 'Belonging to me.' },
+            { letters: ['b','y'], word: 'by',  type: 'CV', sentence: 'Stand by me.',           hint: 'Near or next to.' },
+        ];
+
+        if (index >= words.length) {
+            container.innerHTML = `
+                <div style="text-align:center; margin-top:60px;">
+                    <div style="font-size:4rem;">🎉</div>
+                    <h2 style="color:#FF6B6B; margin:15px 0;">All two-letter words done!</h2>
+                    <p style="font-size:1.2rem; color:#636e72;">Amazing blending work!</p>
+                    <button class="primary-btn" style="margin-top:25px;"
+                        onclick="app.backToGrade()">Back to Menu</button>
+                </div>`;
+            soundEffects.playSuccess();
+            if (window.confetti) confetti.fire();
+            return;
+        }
+
+        const { letters, word, type, sentence, hint } = words[index];
+        const [l1, l2] = letters;
+        const colorA = type === 'VC' ? '#6c5ce7' : '#FF6B6B';
+        const colorB = type === 'VC' ? '#FF6B6B' : '#6c5ce7';
+        const shadowA = type === 'VC' ? '#a29bfe' : '#d63031';
+        const shadowB = type === 'VC' ? '#d63031' : '#a29bfe';
+
+        container.innerHTML = `
+            <div style="text-align:center; width:100%; padding:10px 0;">
+
+                <p style="font-size:0.9rem; color:#636e72; margin-bottom:4px;">
+                    Word ${index + 1} of ${words.length} &nbsp;|&nbsp;
+                    <span style="background:${colorA};color:white;padding:2px 8px;border-radius:20px;font-size:0.8rem;">${type} Word</span>
+                </p>
+
+                <!-- Two big letter tiles -->
+                <div style="display:flex; justify-content:center; gap:18px; margin:20px 0;">
+                    <button onclick="speechEngine.speakPhoneme('${l1}')"
+                        style="font-size:4rem; width:110px; height:110px; background:white;
+                               color:${colorA}; border:5px solid ${colorA}; border-radius:18px;
+                               box-shadow:0 6px 0 ${shadowA}; cursor:pointer;
+                               transition:transform 0.1s;"
+                        onmousedown="this.style.transform='scale(0.93)'"
+                        onmouseup="this.style.transform='scale(1)'"
+                        ontouchstart="this.style.transform='scale(0.93)'"
+                        ontouchend="this.style.transform='scale(1)'">
+                        ${l1.toUpperCase()}
+                    </button>
+                    <button onclick="speechEngine.speakPhoneme('${l2}')"
+                        style="font-size:4rem; width:110px; height:110px; background:white;
+                               color:${colorB}; border:5px solid ${colorB}; border-radius:18px;
+                               box-shadow:0 6px 0 ${shadowB}; cursor:pointer;
+                               transition:transform 0.1s;"
+                        onmousedown="this.style.transform='scale(0.93)'"
+                        onmouseup="this.style.transform='scale(1)'"
+                        ontouchstart="this.style.transform='scale(0.93)'"
+                        ontouchend="this.style.transform='scale(1)'">
+                        ${l2.toUpperCase()}
+                    </button>
+                </div>
+
+                <p style="font-size:1rem; color:#b2bec3; margin-bottom:20px;">
+                    Tap each letter to hear its sound, then blend!
+                </p>
+
+                <!-- Blend button -->
+                <button id="blend2-btn" class="primary-btn"
+                    style="font-size:1.3rem; padding:15px 35px;"
+                    onclick="
+                        document.getElementById('blend2-btn').disabled = true;
+                        speechEngine.speakPhoneme('${l1}');
+                        setTimeout(function(){ speechEngine.speakPhoneme('${l2}'); }, 700);
+                        setTimeout(function(){ speechEngine.speak('${word}'); }, 1400);
+                        setTimeout(function(){
+                            soundEffects.playSuccess();
+                            storage.addStars('ukg', 2);
+                            if(window.confetti) confetti.fire();
+                            document.getElementById('word2-result').style.display = 'block';
+                        }, 2200);
+                    ">
+                    Blend It!
+                </button>
+
+                <!-- Result panel -->
+                <div id="word2-result" style="display:none; margin-top:25px;
+                     background:white; border-radius:15px; padding:20px 25px;
+                     box-shadow:0 4px 0 #ddd;">
+                    <p style="font-size:3.5rem; font-weight:bold; color:#FF6B6B; margin:0 0 8px;">${word}</p>
+                    <p style="font-size:1.15rem; color:#636e72; font-style:italic; margin-bottom:5px;">${hint}</p>
+                    <p style="font-size:1.2rem; color:#2d3436; font-weight:bold; margin-bottom:18px;">"${sentence}"</p>
+                    <button class="primary-btn"
+                        style="background:#00b894; box-shadow:0 4px 0 #00cec9;"
+                        onclick="contentUkg.twoLetterWords(document.getElementById('exercise-content'), ${index + 1})">
+                        Next Word
+                    </button>
+                </div>
+            </div>
+        `;
+    },
+
     // ─── CVC WORD BUILDER ───────────────────────────────────────────────────
     wordBuilder: function(container, index) {
+
         const words = [
             // Short A words
             { letters: ['c','a','t'], word: 'cat',  hint: 'A furry pet that says meow!' },

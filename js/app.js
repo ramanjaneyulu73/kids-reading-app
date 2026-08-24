@@ -20,7 +20,9 @@ const app = {
         // Remember which grade we are in for the "Back" button inside exercises
         if (screenId === 'ukg-screen' || screenId === 'class1-screen' || screenId === 'class2-screen' || screenId === 'parent-screen') {
             this.currentGrade = screenId;
+            sessionStorage.setItem('lastGrade', screenId); // persist across exercise navigations
         }
+
 
         // Initialize grade content if opening a grade screen
         if (screenId === 'ukg-screen') contentUkg.renderMenu();
@@ -32,8 +34,11 @@ const app = {
     },
 
     backToGrade: function() {
-        this.showScreen(this.currentGrade || 'dashboard');
+        // Use currentGrade, fallback to sessionStorage, then dashboard
+        const grade = this.currentGrade || sessionStorage.getItem('lastGrade') || 'dashboard';
+        this.showScreen(grade);
     },
+
 
     openExercise: function(title, exerciseLogicFn) {
         document.getElementById('exercise-title').innerText = title;
