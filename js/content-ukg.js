@@ -98,29 +98,40 @@ const contentUkg = {
     // ─── TWO-LETTER WORDS ───────────────────────────────────────────────────
     twoLetterWords: function(container, index) {
         const words = [
-            // VC words (vowel + consonant)
-            { letters: ['a','t'], word: 'at',  type: 'VC', sentence: 'Look at the cat.',      hint: 'Where the cat is!' },
-            { letters: ['a','n'], word: 'an',  type: 'VC', sentence: 'I have an apple.',      hint: 'Used before a vowel sound.' },
-            { letters: ['i','n'], word: 'in',  type: 'VC', sentence: 'The bird is in a nest.',hint: 'Inside something.' },
-            { letters: ['i','t'], word: 'it',  type: 'VC', sentence: 'It is a red ball.',     hint: 'Refers to a thing.' },
-            { letters: ['o','n'], word: 'on',  type: 'VC', sentence: 'The book is on the table.', hint: 'On top of something.' },
-            { letters: ['u','p'], word: 'up',  type: 'VC', sentence: 'Look up at the sky.',   hint: 'The opposite of down.' },
-            { letters: ['a','m'], word: 'am',  type: 'VC', sentence: 'I am a student.',       hint: 'Used with "I".' },
-            { letters: ['i','f'], word: 'if',  type: 'VC', sentence: 'If you try, you can!',  hint: 'Shows a condition.' },
-            { letters: ['a','s'], word: 'as',  type: 'VC', sentence: 'Fast as a cheetah!',    hint: 'Used to compare.' },
-            { letters: ['o','x'], word: 'ox',  type: 'VC', sentence: 'The ox is very strong.', hint: 'A big strong animal.' },
-            // CV words (consonant + vowel)
-            { letters: ['g','o'], word: 'go',  type: 'CV', sentence: 'Go to school now!',     hint: 'Move from one place to another.' },
-            { letters: ['n','o'], word: 'no',  type: 'CV', sentence: 'No! That is not right.', hint: 'The opposite of yes.' },
-            { letters: ['b','e'], word: 'be',  type: 'CV', sentence: 'Be a good child.',      hint: 'To exist or happen.' },
-            { letters: ['m','e'], word: 'me',  type: 'CV', sentence: 'Give it to me.',         hint: 'Yourself — another way to say "I".' },
-            { letters: ['h','e'], word: 'he',  type: 'CV', sentence: 'He is my friend.',       hint: 'Used for a boy.' },
-            { letters: ['w','e'], word: 'we',  type: 'CV', sentence: 'We are friends.',        hint: 'You and me together.' },
-            { letters: ['d','o'], word: 'do',  type: 'CV', sentence: 'Do your homework.',      hint: 'To perform an action.' },
-            { letters: ['s','o'], word: 'so',  type: 'CV', sentence: 'I was tired, so I slept.', hint: 'Because of that reason.' },
-            { letters: ['m','y'], word: 'my',  type: 'CV', sentence: 'This is my bag.',        hint: 'Belonging to me.' },
-            { letters: ['b','y'], word: 'by',  type: 'CV', sentence: 'Stand by me.',           hint: 'Near or next to.' },
+            // ─ VC words (vowel + consonant) ─
+            { letters: ['a','t'], word: 'at',  type: 'VC', sentence: 'Look at the cat.',           hint: 'Where something is located.' },
+            { letters: ['a','n'], word: 'an',  type: 'VC', sentence: 'I have an apple.',           hint: 'Used before a vowel sound.' },
+            { letters: ['a','m'], word: 'am',  type: 'VC', sentence: 'I am a student.',            hint: 'Used only with "I".' },
+            { letters: ['a','s'], word: 'as',  type: 'VC', sentence: 'She is as tall as me.',      hint: 'Used to compare two things.' },
+            { letters: ['a','x'], word: 'ax',  type: 'VC', sentence: 'The woodcutter has an ax.',  hint: 'A sharp tool to cut wood.' },
+            { letters: ['i','n'], word: 'in',  type: 'VC', sentence: 'The bird is in a nest.',     hint: 'Inside something.' },
+            { letters: ['i','t'], word: 'it',  type: 'VC', sentence: 'It is a red ball.',          hint: 'Refers to a thing, not a person.' },
+            { letters: ['i','f'], word: 'if',  type: 'VC', sentence: 'If you try, you can!',       hint: 'Shows a condition.' },
+            { letters: ['i','s'], word: 'is',  type: 'VC', sentence: 'This is my bag.',            hint: 'Used to say what something is.' },
+            { letters: ['o','n'], word: 'on',  type: 'VC', sentence: 'The book is on the table.',  hint: 'On top of something.' },
+            { letters: ['o','f'], word: 'of',  type: 'VC', sentence: 'A cup of milk.',             hint: 'Shows belonging or part of something.' },
+            { letters: ['o','r'], word: 'or',  type: 'VC', sentence: 'Cat or dog — which do you like?', hint: 'Gives a choice between two things.' },
+            { letters: ['o','x'], word: 'ox',  type: 'VC', sentence: 'The ox is very strong.',     hint: 'A big strong farm animal.' },
+            { letters: ['u','p'], word: 'up',  type: 'VC', sentence: 'Look up at the sky!',        hint: 'The opposite of down.' },
+            { letters: ['u','s'], word: 'us',  type: 'VC', sentence: 'She gave a gift to us.',     hint: 'Me and others together.' },
+            // ─ CV words (consonant + vowel) ─
+            { letters: ['b','e'], word: 'be',  type: 'CV', sentence: 'Be a good child.',           hint: 'To exist or to become.' },
+            { letters: ['b','y'], word: 'by',  type: 'CV', sentence: 'Stand by me.',               hint: 'Near or next to.' },
+            { letters: ['d','o'], word: 'do',  type: 'CV', sentence: 'Do your homework now.',      hint: 'To perform or carry out an action.' },
+            { letters: ['g','o'], word: 'go',  type: 'CV', sentence: 'Go to school now!',          hint: 'To move from one place to another.' },
+            { letters: ['h','e'], word: 'he',  type: 'CV', sentence: 'He is my best friend.',      hint: 'Used for a boy or man.' },
+            { letters: ['h','i'], word: 'hi',  type: 'CV', sentence: 'Say hi to your teacher!',    hint: 'A friendly greeting.' },
+            { letters: ['h','a'], word: 'ha',  type: 'CV', sentence: 'Ha ha ha! That is so funny!',hint: 'The sound of laughter.' },
+            { letters: ['m','e'], word: 'me',  type: 'CV', sentence: 'Give the book to me.',       hint: 'Used when talking about yourself.' },
+            { letters: ['m','a'], word: 'ma',  type: 'CV', sentence: 'Ma cooked a delicious meal.',hint: 'A loving word for mother.' },
+            { letters: ['m','y'], word: 'my',  type: 'CV', sentence: 'This is my new bag.',        hint: 'Belonging to me.' },
+            { letters: ['n','o'], word: 'no',  type: 'CV', sentence: 'No, that is not right.',     hint: 'The opposite of yes.' },
+            { letters: ['p','a'], word: 'pa',  type: 'CV', sentence: 'Pa goes to work every day.', hint: 'A loving word for father.' },
+            { letters: ['s','o'], word: 'so',  type: 'CV', sentence: 'I was tired, so I slept.',   hint: 'Because of that reason.' },
+            { letters: ['t','o'], word: 'to',  type: 'CV', sentence: 'I go to school by bus.',     hint: 'Shows direction or purpose.' },
+            { letters: ['w','e'], word: 'we',  type: 'CV', sentence: 'We are good friends.',       hint: 'You and me together.' },
         ];
+
 
         if (index >= words.length) {
             container.innerHTML = `
