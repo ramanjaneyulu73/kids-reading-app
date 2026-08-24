@@ -133,6 +133,14 @@ const contentUkg = {
         ];
 
 
+        // ── Clear any stale timers from the previous word ──────────────────
+        if (contentUkg._blendTimers) {
+            contentUkg._blendTimers.forEach(function(t){ clearTimeout(t); });
+        }
+        contentUkg._blendTimers = [];
+        // Cancel any ongoing speech so previous word doesn't bleed over
+        if (window.speechSynthesis) speechSynthesis.cancel();
+
         if (index >= words.length) {
             container.innerHTML = `
                 <div style="text-align:center; margin-top:60px;">
@@ -195,36 +203,65 @@ const contentUkg = {
                 <!-- Blend button -->
                 <button id="blend2-btn" class="primary-btn"
                     style="font-size:1.3rem; padding:15px 35px;"
-                    onclick="
-                        document.getElementById('blend2-btn').disabled = true;
-                        speechEngine.speakPhoneme('${l1}');
-                        setTimeout(function(){ speechEngine.speakPhoneme('${l2}'); }, 700);
-                        setTimeout(function(){ speechEngine.speak('${word}'); }, 1400);
-                        setTimeout(function(){
-                            soundEffects.playSuccess();
-                            storage.addStars('ukg', 2);
-                            if(window.confetti) confetti.fire();
-                            document.getElementById('word2-result').style.display = 'block';
-                        }, 2200);
-                    ">
+                    onclick="contentUkg._runBlend2('${l1}','${l2}','${word}','${sentence}')">
                     Blend It!
                 </button>
 
-                <!-- Result panel -->
+                <!-- Result panel hidden until blended -->
                 <div id="word2-result" style="display:none; margin-top:25px;
                      background:white; border-radius:15px; padding:20px 25px;
                      box-shadow:0 4px 0 #ddd;">
                     <p style="font-size:3.5rem; font-weight:bold; color:#FF6B6B; margin:0 0 8px;">${word}</p>
                     <p style="font-size:1.15rem; color:#636e72; font-style:italic; margin-bottom:5px;">${hint}</p>
                     <p style="font-size:1.2rem; color:#2d3436; font-weight:bold; margin-bottom:18px;">"${sentence}"</p>
-                    <button class="primary-btn"
-                        style="background:#00b894; box-shadow:0 4px 0 #00cec9;"
-                        onclick="contentUkg.twoLetterWords(document.getElementById('exercise-content'), ${index + 1})">
-                        Next Word
-                    </button>
+                    <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+                        <button class="primary-btn"
+                            style="background:#6c5ce7; box-shadow:0 4px 0 #a29bfe;"
+                            onclick="contentUkg._runBlend2('${l1}','${l2}','${word}','${sentence}')">
+                            Hear Again
+                        </button>
+                        <button class="primary-btn"
+                            style="background:#00b894; box-shadow:0 4px 0 #00cec9;"
+                            onclick="contentUkg.twoLetterWords(document.getElementById('exercise-content'), ${index + 1})">
+                            Next Word
+                        </button>
+                    </div>
                 </div>
             </div>
         `;
+    },
+
+    // ── Blend runner — separated so timers can be tracked and cleared ────────
+    _runBlend2: function(l1, l2, word, sentence) {
+        // Clear any previous timers first
+        if (contentUkg._blendTimers) {
+            contentUkg._blendTimers.forEach(function(t){ clearTimeout(t); });
+        }
+        contentUkg._blendTimers = [];
+        if (window.speechSynthesis) speechSynthesis.cancel();
+
+        var btn = document.getElementById('blend2-btn');
+        if (btn) { btn.disabled = true; btn.innerText = 'Listening...'; }
+
+        speechEngine.speakPhoneme(l1);
+
+        contentUkg._blendTimers.push(setTimeout(function(){
+            speechEngine.speakPhoneme(l2);
+        }, 700));
+
+        contentUkg._blendTimers.push(setTimeout(function(){
+            speechEngine.speak(word);
+        }, 1400));
+
+        contentUkg._blendTimers.push(setTimeout(function(){
+            soundEffects.playSuccess();
+            storage.addStars('ukg', 2);
+            if (window.confetti) confetti.fire();
+            var result = document.getElementById('word2-result');
+            if (result) result.style.display = 'block';
+            // Re-enable the Blend button (now labelled "Hear Again" in result panel)
+            if (btn) { btn.disabled = false; btn.innerText = 'Blend It!'; }
+        }, 2200));
     },
 
     // ─── CVC WORD BUILDER ───────────────────────────────────────────────────
